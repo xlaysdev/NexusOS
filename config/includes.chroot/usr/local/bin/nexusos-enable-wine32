@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+sudo dpkg --add-architecture i386
+sudo apt update
+sudo apt install -y wine wine32:i386
+echo "Wine 32-bit support installed. Launch Windows apps with wine /path/to/app.exe."
