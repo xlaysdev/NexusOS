@@ -1,0 +1,6 @@
+/build/
+/.chroot/
+/.binary/
+/.cache/
+/*.iso
+/SHA256SUMS
