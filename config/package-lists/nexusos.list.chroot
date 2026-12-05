@@ -41,7 +41,7 @@ mesa-vulkan-drivers
 vulkan-tools
 # Memory / storage / system tools
 earlyoom
-zram-tools
+systemd-zram-generator
 smartmontools
 hdparm
 e2fsprogs
