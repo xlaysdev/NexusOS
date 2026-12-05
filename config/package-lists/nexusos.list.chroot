@@ -1,6 +1,7 @@
 # Base live desktop and installer
 live-boot
 live-config
+live-config-systemd
 systemd-sysv
 sudo
 pkexec
