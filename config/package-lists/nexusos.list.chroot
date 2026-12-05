@@ -1,0 +1,70 @@
+# Base live desktop and installer
+live-boot
+live-config
+systemd-sysv
+sudo
+pkexec
+lightdm
+lxqt
+lxqt-session
+lxqt-panel
+lxqt-policykit
+openbox
+obconf
+pcmanfm-qt
+qterminal
+network-manager
+network-manager-gnome
+connman-gtk
+fonts-dejavu
+fonts-noto-core
+fonts-noto-color-emoji
+dbus-x11
+xwayland
+weston
+# Installer baseline
+calamares
+calamares-settings-debian
+os-prober
+parted
+gparted
+# Intel graphics / media / firmware
+firmware-linux
+firmware-iwlwifi
+firmware-intel-graphics
+mesa-utils
+mesa-va-drivers
+intel-media-va-driver
+va-driver-all
+vainfo
+mesa-vulkan-drivers
+vulkan-tools
+# Memory / storage / system tools
+earlyoom
+zram-tools
+smartmontools
+hdparm
+e2fsprogs
+xfsprogs
+btrfs-progs
+# Windows compatibility
+wine
+wine64
+winetricks
+# Android container dependencies / management
+waydroid
+# Utilities
+curl
+wget
+git
+unzip
+zip
+p7zip-full
+htop
+btop
+fastfetch
+synaptic
+flatpak
+apt-transport-https
+ca-certificates
+gnupg
