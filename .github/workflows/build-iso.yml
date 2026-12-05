@@ -1,0 +1,52 @@
+name: Build NexusOS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "config/**"
+      - "scripts/**"
+      - ".github/workflows/build-iso.yml"
+      - "README.md"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Debian Trixie amd64 live ISO
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install live-build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y             live-build debootstrap xorriso squashfs-tools             grub-pc-bin grub-efi-amd64-bin mtools dosfstools             syslinux-utils isolinux
+
+      - name: Build ISO
+        run: sudo ./scripts/build-iso.sh
+
+      - name: Validate ISO and checksum
+        run: |
+          set -euo pipefail
+          ISO="$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
+          test -n "$ISO"
+          test -s "$ISO"
+          sha256sum -c SHA256SUMS
+          file "$ISO"
+          du -h "$ISO"
+
+      - name: Upload ISO and SHA256
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexusos-iso
+          path: |
+            *.iso
+            SHA256SUMS
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
