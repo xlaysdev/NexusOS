@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+chmod 0755 /usr/local/bin/nexusos-waydroid-start
+chmod 0755 /usr/local/bin/nexusos-waydroid-stop
+chmod 0755 /usr/local/bin/nexusos-waydroid-install
+chmod 0755 /usr/local/bin/nexusos-enable-wine32
+chmod 0755 /usr/local/sbin/nexusos-swapfile-on
+systemctl enable nexusos-swapfile.service
+systemctl enable earlyoom.service || true
