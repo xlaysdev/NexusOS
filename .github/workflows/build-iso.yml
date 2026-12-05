@@ -15,8 +15,6 @@ jobs:
   build:
     name: Debian Trixie amd64 live ISO
     runs-on: ubuntu-latest
-    container:
-      image: debian:trixie
     timeout-minutes: 240
     steps:
       - name: Checkout
@@ -24,14 +22,14 @@ jobs:
 
       - name: Install live-build dependencies
         run: |
-          apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends             live-build debootstrap xorriso squashfs-tools             grub-pc-bin grub-efi-amd64-bin mtools dosfstools             syslinux-utils isolinux
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends             live-build debootstrap xorriso squashfs-tools             grub-pc-bin grub-efi-amd64-bin mtools dosfstools             syslinux-utils isolinux
 
       - name: Prepare hook permissions
         run: chmod +x config/hooks/*.hook.chroot
 
       - name: Build ISO
-        run: bash ./scripts/build-iso.sh
+        run: sudo bash ./scripts/build-iso.sh
 
       - name: Validate ISO and checksum
         run: |
