@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+sudo apt update
+sudo apt install -y waydroid weston
+sudo waydroid init
+echo "Waydroid installed. First Android image setup may take a while; start it with nexusos-waydroid-start."
