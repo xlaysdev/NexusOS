@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/build-iso.yml"
+      - "config/package-lists/nexusos.list.chroot"
 
 permissions:
   contents: read
