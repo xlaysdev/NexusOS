@@ -10,7 +10,6 @@ lb config \
   --architectures amd64 \
   --binary-images iso-hybrid \
   --archive-areas "main contrib non-free non-free-firmware" \
-  --bootloaders "grub-efi,grub-pc" \
   --bootappend-live "boot=live components quiet splash" \
   --firmware-chroot true \
   --firmware-binary true \
