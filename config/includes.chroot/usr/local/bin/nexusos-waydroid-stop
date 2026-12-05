@@ -1,0 +1,13 @@
+#!/bin/sh
+set -u
+waydroid session stop >/dev/null 2>&1 || true
+sudo waydroid container stop >/dev/null 2>&1 || true
+PIDFILE="$HOME/.cache/nexusos-waydroid/weston.pid"
+if [ -f "$PIDFILE" ]; then
+  PID="$(cat "$PIDFILE")"
+  if [ -n "$PID" ] && kill -0 "$PID" 2>/dev/null; then
+    kill "$PID" 2>/dev/null || true
+  fi
+  rm -f "$PIDFILE"
+fi
+echo "Waydroid session and NexusOS nested Weston stopped."
