@@ -1,0 +1,13 @@
+[Unit]
+Description=NexusOS 4 GiB HDD swap file
+After=local-fs.target
+ConditionPathIsMountPoint=/
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/nexusos-swapfile-on
+ExecStop=/usr/sbin/swapoff /swapfile
+
+[Install]
+WantedBy=multi-user.target
