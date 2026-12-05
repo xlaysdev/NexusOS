@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+if ! command -v waydroid >/dev/null 2>&1; then
+  echo "Waydroid is not installed. Run nexusos-waydroid-install first." >&2
+  exit 1
+fi
+if [ -z "${XDG_RUNTIME_DIR:-}" ]; then
+  echo "XDG_RUNTIME_DIR is missing; start this from your logged-in desktop." >&2
+  exit 1
+fi
+mkdir -p "$HOME/.cache/nexusos-waydroid"
+sudo waydroid container start
+if [ "${XDG_SESSION_TYPE:-x11}" = "wayland" ]; then
+  waydroid session start
+  waydroid show-full-ui
+  exit 0
+fi
+SOCKET="nexusos-wayland"
+weston --backend=x11 --socket="$SOCKET" --idle-time=0 >"$HOME/.cache/nexusos-waydroid/weston.log" 2>&1 &
+echo "$!" > "$HOME/.cache/nexusos-waydroid/weston.pid"
+export WAYLAND_DISPLAY="$SOCKET"
+i=0
+while [ ! -S "$XDG_RUNTIME_DIR/$SOCKET" ]; do
+  i=$((i+1))
+  if [ "$i" -gt 25 ]; then
+    echo "Weston did not create its Wayland socket. Check ~/.cache/nexusos-waydroid/weston.log" >&2
+    exit 1
+  fi
+  sleep 1
+done
+waydroid session start
+waydroid show-full-ui
