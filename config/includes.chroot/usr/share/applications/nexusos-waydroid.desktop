@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Start Android (Waydroid)
+Comment=Launch Android apps in Waydroid
+Exec=nexusos-waydroid-start
+Icon=waydroid
+Terminal=true
+Type=Application
+Categories=System;Emulator;
