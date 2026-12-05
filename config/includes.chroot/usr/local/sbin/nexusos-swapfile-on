@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+# Do not allocate a large swapfile in the RAM-backed live session.
+if [ -e /run/live/medium ]; then
+  exit 0
+fi
+if [ ! -e /swapfile ]; then
+  if command -v fallocate >/dev/null 2>&1; then
+    fallocate -l 4G /swapfile
+  else
+    dd if=/dev/zero of=/swapfile bs=1M count=4096 status=progress
+  fi
+  chmod 600 /swapfile
+  mkswap -U clear /swapfile
+fi
+swapon --priority -2 /swapfile 2>/dev/null || true
