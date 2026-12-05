@@ -29,6 +29,14 @@ jobs:
       - name: Prepare hook permissions
         run: chmod +x config/hooks/*.hook.chroot
 
+      - name: Patch live-build Trixie Contents index path
+        run: |
+          set -euo pipefail
+          LB_SCRIPT="/usr/lib/live/build/lb_chroot_linux-image"
+          grep -q 'Contents-' "$LB_SCRIPT"
+          sudo sed -i 's|/dists/\${LB_PARENT_DISTRIBUTION}/Contents-|/dists/\${LB_PARENT_DISTRIBUTION}/main/Contents-|g; s|/dists/\${LB_DISTRIBUTION}/Contents-|/dists/\${LB_DISTRIBUTION}/main/Contents-|g' "$LB_SCRIPT"
+          grep -n 'Contents-' "$LB_SCRIPT"
+
       - name: Build ISO
         run: sudo bash ./scripts/build-iso.sh
 
