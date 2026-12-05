@@ -1,0 +1,4 @@
+# Force the Debian Live systemd backend; live-build otherwise may auto-select sysvinit.
+Package: live-config-sysvinit
+Pin: version *
+Pin-Priority: -1
