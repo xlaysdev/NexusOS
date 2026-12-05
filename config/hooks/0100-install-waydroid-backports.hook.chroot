@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+# Waydroid is currently documented by upstream as available from Debian Trixie backports.
+printf '%s\n' 'deb http://deb.debian.org/debian trixie-backports main' > /etc/apt/sources.list.d/nexusos-backports.list
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends waydroid weston
+rm -rf /var/lib/apt/lists/*
