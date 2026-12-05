@@ -15,7 +15,6 @@ pcmanfm-qt
 qterminal
 network-manager
 network-manager-gnome
-connman-gtk
 fonts-dejavu
 fonts-noto-core
 fonts-noto-color-emoji
@@ -52,7 +51,6 @@ wine
 wine64
 winetricks
 # Android container dependencies / management
-waydroid
 # Utilities
 curl
 wget
