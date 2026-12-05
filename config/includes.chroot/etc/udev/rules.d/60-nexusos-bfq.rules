@@ -1,0 +1,2 @@
+# Prefer BFQ on rotating SATA disks when the kernel exposes it.
+ACTION=="add|change", KERNEL=="sd[a-z]", TEST=="queue/scheduler", ATTR{queue/scheduler}=="*bfq*", ATTR{queue/scheduler}="bfq"
