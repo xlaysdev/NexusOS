@@ -45,7 +45,8 @@ The runner uses Debian Trixie amd64 and `live-build`. Build output is uploaded a
 ```bash
 sudo apt update
 sudo apt install live-build debootstrap xorriso squashfs-tools grub-pc-bin grub-efi-amd64-bin mtools dosfstools syslinux-utils isolinux
-sudo ./scripts/build-iso.sh
+sudo chmod +x config/hooks/*.hook.chroot
+sudo bash ./scripts/build-iso.sh
 ```
 
 The build needs a reliable internet connection, several GB of free space, and root privileges for live-build. Do not run it on a low-space system.
